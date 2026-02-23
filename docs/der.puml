@@ -1,0 +1,39 @@
+@startuml
+entity professor {
+  *id : bigint <<PK>>
+  --
+  nome : varchar
+  email : varchar
+  registro : varchar
+}
+
+entity aluno {
+  *id : bigint <<PK>>
+  --
+  nome : varchar
+  email : varchar
+  ra : varchar
+}
+
+entity disciplina {
+  *id : bigint <<PK>>
+  --
+  nome : varchar
+  carga_horaria : int
+  limite_vagas : int
+  professor_id : bigint <<FK>>
+}
+
+entity matricula {
+  *id : bigint <<PK>>
+  --
+  aluno_id : bigint <<FK>>
+  disciplina_id : bigint <<FK>>
+  data_matricula : timestamp
+  status : varchar
+}
+
+professor ||--o{ disciplina
+aluno ||--o{ matricula
+disciplina ||--o{ matricula
+@enduml
