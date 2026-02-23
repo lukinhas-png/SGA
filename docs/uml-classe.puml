@@ -1,0 +1,16 @@
+@startuml
+package "br.edu.sga.model" {
+  abstract class Pessoa
+  class Aluno
+  class Professor
+  class Disciplina
+  class Matricula
+}
+
+Pessoa <|-- Aluno
+Pessoa <|-- Professor
+Professor "1" --> "N" Disciplina
+Aluno "1" --> "N" Matricula
+Disciplina "1" --> "N" Matricula
+
+@enduml
